@@ -1,0 +1,103 @@
+/*
+ * style.css — FutbolBot Özel Stil Dosyası
+ * ═══════════════════════════════════════════
+ *
+ * Proje  : FutbolBot — Yapay Zeka Destekli Futbol Haberleri Asistanı
+ * Dosya  : frontend/style.css
+ * Amaç   : Tailwind CSS'e ek olarak özel stiller ve animasyonlar:
+ *           - Scrollbar stili (ince, koyu tema uyumlu)
+ *           - Quick-button stilleri (hızlı soru butonları)
+ *           - Typing indicator animasyonu (bounce)
+ *           - Cursor-blink animasyonu (typewriter efekti)
+ *           - Mesaj giriş animasyonu (slide-in)
+ *           - Message content içerik biçimlendirmesi
+ * Yazar  : FutbolBot Geliştirici
+ * Tarih  : 2026-02
+ */
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* ─── Textarea auto-resize ─── */
+#user-input {
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+/* ─── Quick Buttons ─── */
+.quick-btn {
+    background: rgba(45, 158, 69, 0.15);
+    color: #7ecf8d;
+    border: 1px solid rgba(45, 158, 69, 0.3);
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.quick-btn:hover {
+    background: rgba(45, 158, 69, 0.3);
+    border-color: rgba(45, 158, 69, 0.5);
+}
+
+/* ─── Typing indicator ─── */
+.typing-indicator {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px 0;
+}
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    background: #7ecf8d;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+/* ─── Message content ─── */
+.message-content p { margin-bottom: 0.5rem; }
+.message-content p:last-child { margin-bottom: 0; }
+.message-content ul, .message-content ol {
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+.message-content li { margin-bottom: 0.25rem; }
+.message-content strong { color: #b1e3ba; }
+.message-content a {
+    color: #4db862;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ─── Cursor blink (typewriter) ─── */
+.cursor-blink::after {
+    content: "▋";
+    animation: blink 1s step-end infinite;
+    color: #4db862;
+    margin-left: 1px;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ─── Smooth message entrance ─── */
+.msg-enter {
+    animation: msgSlideIn 0.3s ease-out;
+}
+@keyframes msgSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}

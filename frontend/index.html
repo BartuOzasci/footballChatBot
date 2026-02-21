@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚽ FutbolBot — Futbol Haberleri Asistanı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#eef9f0', 100: '#d7f1db', 200: '#b1e3ba', 300: '#7ecf8d', 400: '#4db862', 500: '#2d9e45', 600: '#1e7f35', 700: '#1a652d', 800: '#185027', 900: '#154222' },
+                        dark: { 800: '#1a1a2e', 900: '#0f0f1a', 700: '#252545' },
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+</head>
+<body class="h-full bg-dark-900 text-gray-100 font-sans flex flex-col">
+
+    <!-- Üst Bar -->
+    <header class="bg-dark-800 border-b border-gray-700/50 px-4 py-3 flex items-center gap-3 shrink-0 shadow-lg">
+        <div class="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center text-xl shadow-md shadow-primary-600/30">
+            ⚽
+        </div>
+        <div>
+            <h1 class="text-lg font-bold text-white leading-tight">Üstad Bartu Bot</h1>
+            <p class="text-xs text-gray-400">Güncel futbol haberleri asistanı</p>
+        </div>
+        <div class="ml-auto flex items-center gap-2">
+            <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-yellow-500 animate-pulse"></span>
+            <span id="status-text" class="text-xs text-gray-400">Bağlanıyor...</span>
+        </div>
+    </header>
+
+    <!-- Mesaj Alanı -->
+    <main id="chat-container" class="flex-1 overflow-y-auto px-4 py-6 space-y-4 scroll-smooth">
+        <!-- Hoşgeldin mesajı -->
+        <div class="flex items-start gap-3 max-w-3xl mx-auto">
+            <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-sm shrink-0 mt-1 shadow-md shadow-primary-600/20">⚽</div>
+            <div class="bg-dark-700 rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%] shadow-md">
+                <p class="text-sm leading-relaxed text-gray-200">
+                    Merhaba! Ben <strong class="text-primary-400">FutbolBot</strong> 🏆<br /><br />
+                    Sana güncel futbol haberleri, maç sonuçları ve takım bilgileri hakkında yardımcı olabilirim. İşte birkaç örnek soru:
+                </p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <button onclick="sendQuickMessage(this.textContent)" class="quick-btn">Süper Lig'de son haberler</button>
+                    <button onclick="sendQuickMessage(this.textContent)" class="quick-btn">Şampiyonlar Ligi haberleri</button>
+                    <button onclick="sendQuickMessage(this.textContent)" class="quick-btn">Transfer haberleri var mı?</button>
+                    <button onclick="sendQuickMessage(this.textContent)" class="quick-btn">Bugünkü maç sonuçları neler?</button>
+                    <button onclick="sendQuickMessage(this.textContent)" class="quick-btn">Galatasaray haberleri</button>
+                    <button onclick="sendQuickMessage(this.textContent)" class="quick-btn">Premier Lig'de son durum</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Giriş Alanı -->
+    <footer class="bg-dark-800 border-t border-gray-700/50 px-4 py-3 shrink-0">
+        <form id="chat-form" class="max-w-3xl mx-auto flex items-end gap-3">
+            <div class="flex-1 relative">
+                <textarea
+                    id="user-input"
+                    rows="1"
+                    placeholder="Futbol hakkında bir şey sor..."
+                    class="w-full bg-dark-700 border border-gray-600/50 rounded-xl px-4 py-3 pr-12 text-sm text-gray-100 placeholder-gray-500 resize-none focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50 transition-all max-h-32"
+                ></textarea>
+            </div>
+            <button
+                id="send-btn"
+                type="submit"
+                class="bg-primary-600 hover:bg-primary-500 text-white rounded-xl p-3 transition-colors shadow-md shadow-primary-600/20 disabled:opacity-40 disabled:cursor-not-allowed"
+                disabled
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+            </button>
+        </form>
+        <p class="text-center text-[11px] text-gray-600 mt-2">FutbolBot · Ollama ile çalışır · Veriler RSS, NewsAPI & TheSportsDB kaynaklıdır</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
